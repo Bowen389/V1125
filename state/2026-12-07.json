@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-07",
+  "market": {
+    "sse_close": 3600.62,
+    "sse_ma20": 3602.34,
+    "csi300_close": 3994.11,
+    "csi300_ma20": 4009.55,
+    "csi1000_close": 5980.25,
+    "csi1000_ma20": 6090.86,
+    "breadth_all": 0.2789,
+    "quadrant": "Q4"
+  },
+  "strategies": {
+    "2j3_next": {
+      "name": "2j3-Next（大容量一进二中军）",
+      "gate": "零门控（全天候）",
+      "gap_rule": "次日高开 [2%, 6%]，按高开降序",
+      "exit_rule": "T+1封板→T+2开盘卖；未封→T+2收盘卖（3仓×33%，日限2只）",
+      "gap_low": 0.02,
+      "gap_high": 0.06,
+      "gap_sort": "gap_desc",
+      "candidates": []
+    },
+    "core_rebound": {
+      "name": "Core-Rebound（大容量单板反包）",
+      "gate": "零门控（全天候）",
+      "gap_rule": "次日缺口 [-5%, +6%]，按20日均额降序",
+      "exit_rule": "T+2起收盘涨停顺延(最多5次)，否则收盘卖（6仓×16.7%，日限2只）",
+      "gap_low": -0.05,
+      "gap_high": 0.06,
+      "gap_sort": "rank",
+      "candidates": [
+        {
+          "code": "002172",
+          "mkt": "sz",
+          "key": "sz002172",
+          "name": "澳洋健康",
+          "close": 4.81,
+          "amt20_yi": 8.53,
+          "turnover": 13.24,
+          "note": "20日均额 8.53亿 · 换手 13.2% · 开盘 +0.9%"
+        }
+      ]
+    },
+    "lhb_next": {
+      "name": "LHB-Next（机构净买龙虎榜）",
+      "gate": "沪深300 3994.11 / MA20 4009.55：拦截",
+      "gap_rule": "次日缺口 ≥ -5%，按机构净买降序",
+      "exit_rule": "T+2收盘卖，收盘涨停顺延(最多3次)（4仓×25%，日限2只）",
+      "gap_low": -0.05,
+      "gap_high": 0.25,
+      "gap_sort": "rank",
+      "error": null,
+      "candidates": []
+    },
+    "fb_next": {
+      "name": "FB-Next（弱市高质量首板低开）",
+      "gate": "中证1000 5980.25 / MA20 6090.86：通过",
+      "gap_rule": "C2 [-3%, +3%] 优先，C1 [-5%, -2%] 其次，同档按缺口升序",
+      "exit_rule": "T+2收盘卖，收盘涨停顺延（6仓×16.7%）",
+      "gap_low": -0.05,
+      "gap_high": 0.03,
+      "gap_sort": "fb_dual",
+      "candidates": [
+        {
+          "code": "601778",
+          "mkt": "sh",
+          "key": "sh601778",
+          "name": "晶科科技",
+          "close": 2.96,
+          "tier": "C1",
+          "pos60_med": 0.807,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.807 · 换手 5.3% · 乖离 +2.76%"
+        },
+        {
+          "code": "601579",
+          "mkt": "sh",
+          "key": "sh601579",
+          "name": "会稽山",
+          "close": 22.02,
+          "tier": "C1",
+          "pos60_med": 0.856,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.856 · 换手 4.0% · 乖离 +3.17%"
+        },
+        {
+          "code": "000786",
+          "mkt": "sz",
+          "key": "sz000786",
+          "name": "北新建材",
+          "close": 16.24,
+          "tier": "C1",
+          "pos60_med": 0.904,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.904 · 换手 3.2% · 乖离 +2.91%"
+        },
+        {
+          "code": "603040",
+          "mkt": "sh",
+          "key": "sh603040",
+          "name": "新坐标",
+          "close": 39.82,
+          "tier": "C1",
+          "pos60_med": 0.91,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.910 · 换手 2.6% · 乖离 +2.01%"
+        },
+        {
+          "code": "002372",
+          "mkt": "sz",
+          "key": "sz002372",
+          "name": "伟星新材",
+          "close": 8.65,
+          "tier": "C1",
+          "pos60_med": 0.935,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.935 · 换手 2.2% · 乖离 +3.18%"
+        },
+        {
+          "code": "000721",
+          "mkt": "sz",
+          "key": "sz000721",
+          "name": "西安饮食",
+          "close": 6.24,
+          "tier": "C1",
+          "pos60_med": 0.937,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.937 · 换手 6.2% · 乖离 +2.05%"
+        },
+        {
+          "code": "600059",
+          "mkt": "sh",
+          "key": "sh600059",
+          "name": "古越龙山",
+          "close": 8.64,
+          "tier": "C1",
+          "pos60_med": 0.937,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.937 · 换手 9.0% · 乖离 +3.15%"
+        },
+        {
+          "code": "003010",
+          "mkt": "sz",
+          "key": "sz003010",
+          "name": "若羽臣",
+          "close": 29.32,
+          "tier": "C1",
+          "pos60_med": 0.971,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.971 · 换手 4.4% · 乖离 +2.67%"
+        },
+        {
+          "code": "603737",
+          "mkt": "sh",
+          "key": "sh603737",
+          "name": "三棵树",
+          "close": 23.19,
+          "tier": "C1",
+          "pos60_med": 0.972,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.972 · 换手 1.3% · 乖离 +2.19%"
+        },
+        {
+          "code": "002568",
+          "mkt": "sz",
+          "key": "sz002568",
+          "name": "百润股份",
+          "close": 18.92,
+          "tier": "C1",
+          "pos60_med": 0.978,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.978 · 换手 3.8% · 乖离 +2.53%"
+        },
+        {
+          "code": "603983",
+          "mkt": "sh",
+          "key": "sh603983",
+          "name": "丸美生物",
+          "close": 30.72,
+          "tier": "C1",
+          "pos60_med": 0.996,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.996 · 换手 1.0% · 乖离 +2.42%"
+        }
+      ]
+    },
+    "cfgh_next": {
+      "name": "CFGH-Next（零拟合四象限轮动）",
+      "gate": "当前象限 Q4（上证 3600.6/MA20 3602.3，全A宽度 27.9%） → 空仓防守",
+      "gap_rule": "次日微低开 [-3%, 0%)，按评分降序/乖离升序",
+      "exit_rule": "持1日+涨停顺延（单笔10%，日限2~3只）",
+      "gap_low": -0.03,
+      "gap_high": 0.0,
+      "gap_sort": "rank",
+      "candidates": []
+    },
+    "v3_next": {
+      "name": "V3-Next（低波低乖离突破）",
+      "gate": "沪深300 3994.11 / MA20 4009.55：拦截",
+      "gap_rule": "次日温和低开 [-2%, -0.5%)，按VWAP乖离升序",
+      "exit_rule": "持有2日收盘卖（5仓×20%，日限2只）",
+      "gap_low": -0.02,
+      "gap_high": -0.005,
+      "gap_sort": "rank",
+      "candidates": []
+    }
+  }
+}
