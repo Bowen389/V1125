@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-08",
+  "signal_date": "2026-12-07",
+  "strategies": {
+    "2j3_next": {
+      "name": "2j3-Next（大容量一进二中军）",
+      "gap_rule": "次日高开 [2%, 6%]，按高开降序",
+      "passed": []
+    },
+    "core_rebound": {
+      "name": "Core-Rebound（大容量单板反包）",
+      "gap_rule": "次日缺口 [-5%, +6%]，按20日均额降序",
+      "passed": [
+        {
+          "code": "002172",
+          "mkt": "sz",
+          "key": "sz002172",
+          "name": "澳洋健康",
+          "close": 4.81,
+          "amt20_yi": 8.53,
+          "turnover": 13.24,
+          "note": "20日均额 8.53亿 · 换手 13.2% · 开盘 +0.9%",
+          "pc": 4.81,
+          "open": 4.81,
+          "gap": 0.0,
+          "_rank": 0
+        }
+      ]
+    },
+    "lhb_next": {
+      "name": "LHB-Next（机构净买龙虎榜）",
+      "gap_rule": "次日缺口 ≥ -5%，按机构净买降序",
+      "passed": []
+    },
+    "fb_next": {
+      "name": "FB-Next（弱市高质量首板低开）",
+      "gap_rule": "C2 [-3%, +3%] 优先，C1 [-5%, -2%] 其次，同档按缺口升序",
+      "passed": []
+    },
+    "cfgh_next": {
+      "name": "CFGH-Next（零拟合四象限轮动）",
+      "gap_rule": "次日微低开 [-3%, 0%)，按评分降序/乖离升序",
+      "passed": []
+    },
+    "v3_next": {
+      "name": "V3-Next（低波低乖离突破）",
+      "gap_rule": "次日温和低开 [-2%, -0.5%)，按VWAP乖离升序",
+      "passed": []
+    }
+  }
+}
