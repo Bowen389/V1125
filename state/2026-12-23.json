@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-23",
+  "market": {
+    "sse_close": 3578.63,
+    "sse_ma20": 3622.13,
+    "csi300_close": 3929.45,
+    "csi300_ma20": 4007.7,
+    "csi1000_close": 5994.34,
+    "csi1000_ma20": 6125.96,
+    "breadth_all": 0.1286,
+    "quadrant": "Q4"
+  },
+  "strategies": {
+    "2j3_next": {
+      "name": "2j3-Next（大容量一进二中军）",
+      "gate": "零门控（全天候）",
+      "gap_rule": "次日高开 [2%, 6%]，按高开降序",
+      "exit_rule": "T+1封板→T+2开盘卖；未封→T+2收盘卖（3仓×33%，日限2只）",
+      "gap_low": 0.02,
+      "gap_high": 0.06,
+      "gap_sort": "gap_desc",
+      "candidates": [
+        {
+          "code": "002242",
+          "mkt": "sz",
+          "key": "sz002242",
+          "name": "九阳股份",
+          "close": 37.03,
+          "amt20_yi": 40.51,
+          "turnover": 18.64,
+          "note": "20日均额 40.51亿 · 换手 18.6%"
+        },
+        {
+          "code": "002086",
+          "mkt": "sz",
+          "key": "sz002086",
+          "name": "东方海洋",
+          "close": 6.92,
+          "amt20_yi": 37.15,
+          "turnover": 28.91,
+          "note": "20日均额 37.15亿 · 换手 28.9%"
+        },
+        {
+          "code": "002197",
+          "mkt": "sz",
+          "key": "sz002197",
+          "name": "证通电子",
+          "close": 9.72,
+          "amt20_yi": 15.46,
+          "turnover": 43.06,
+          "note": "20日均额 15.46亿 · 换手 43.1%"
+        },
+        {
+          "code": "600467",
+          "mkt": "sh",
+          "key": "sh600467",
+          "name": "好当家",
+          "close": 3.38,
+          "amt20_yi": 12.34,
+          "turnover": 19.11,
+          "note": "20日均额 12.34亿 · 换手 19.1%"
+        }
+      ]
+    },
+    "core_rebound": {
+      "name": "Core-Rebound（大容量单板反包）",
+      "gate": "零门控（全天候）",
+      "gap_rule": "次日缺口 [-5%, +6%]，按20日均额降序",
+      "exit_rule": "T+2起收盘涨停顺延(最多5次)，否则收盘卖（6仓×16.7%，日限2只）",
+      "gap_low": -0.05,
+      "gap_high": 0.06,
+      "gap_sort": "rank",
+      "candidates": []
+    },
+    "lhb_next": {
+      "name": "LHB-Next（机构净买龙虎榜）",
+      "gate": "沪深300 3929.45 / MA20 4007.70：拦截",
+      "gap_rule": "次日缺口 ≥ -5%，按机构净买降序",
+      "exit_rule": "T+2收盘卖，收盘涨停顺延(最多3次)（4仓×25%，日限2只）",
+      "gap_low": -0.05,
+      "gap_high": 0.25,
+      "gap_sort": "rank",
+      "error": null,
+      "candidates": []
+    },
+    "fb_next": {
+      "name": "FB-Next（弱市高质量首板低开）",
+      "gate": "中证1000 5994.34 / MA20 6125.96：通过",
+      "gap_rule": "C2 [-3%, +3%] 优先，C1 [-5%, -2%] 其次，同档按缺口升序",
+      "exit_rule": "T+2收盘卖，收盘涨停顺延（6仓×16.7%）",
+      "gap_low": -0.05,
+      "gap_high": 0.03,
+      "gap_sort": "fb_dual",
+      "candidates": [
+        {
+          "code": "003043",
+          "mkt": "sz",
+          "key": "sz003043",
+          "name": "华亚智能",
+          "close": 45.9,
+          "tier": "C1",
+          "pos60_med": 0.913,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.913 · 换手 7.6% · 乖离 +1.80%"
+        },
+        {
+          "code": "003012",
+          "mkt": "sz",
+          "key": "sz003012",
+          "name": "东鹏控股",
+          "close": 4.71,
+          "tier": "C1",
+          "pos60_med": 0.982,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.982 · 换手 3.4% · 乖离 +2.69%"
+        }
+      ]
+    },
+    "cfgh_next": {
+      "name": "CFGH-Next（零拟合四象限轮动）",
+      "gate": "当前象限 Q4（上证 3578.6/MA20 3622.1，全A宽度 12.9%） → 空仓防守",
+      "gap_rule": "次日微低开 [-3%, 0%)，按评分降序/乖离升序",
+      "exit_rule": "持1日+涨停顺延（单笔10%，日限2~3只）",
+      "gap_low": -0.03,
+      "gap_high": 0.0,
+      "gap_sort": "rank",
+      "candidates": []
+    },
+    "v3_next": {
+      "name": "V3-Next（低波低乖离突破）",
+      "gate": "沪深300 3929.45 / MA20 4007.70：拦截",
+      "gap_rule": "次日温和低开 [-2%, -0.5%)，按VWAP乖离升序",
+      "exit_rule": "持有2日收盘卖（5仓×20%，日限2只）",
+      "gap_low": -0.02,
+      "gap_high": -0.005,
+      "gap_sort": "rank",
+      "candidates": []
+    }
+  }
+}
