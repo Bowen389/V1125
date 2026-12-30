@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-30",
+  "market": {
+    "sse_close": 3583.57,
+    "sse_ma20": 3610.25,
+    "csi300_close": 3950.52,
+    "csi300_ma20": 3975.63,
+    "csi1000_close": 5879.39,
+    "csi1000_ma20": 6098.4,
+    "breadth_all": 0.2447,
+    "quadrant": "Q4"
+  },
+  "strategies": {
+    "2j3_next": {
+      "name": "2j3-Next（大容量一进二中军）",
+      "gate": "零门控（全天候）",
+      "gap_rule": "次日高开 [2%, 6%]，按高开降序",
+      "exit_rule": "T+1封板→T+2开盘卖；未封→T+2收盘卖（3仓×33%，日限2只）",
+      "gap_low": 0.02,
+      "gap_high": 0.06,
+      "gap_sort": "gap_desc",
+      "candidates": [
+        {
+          "code": "002439",
+          "mkt": "sz",
+          "key": "sz002439",
+          "name": "启明星辰",
+          "close": 21.3,
+          "amt20_yi": 12.96,
+          "turnover": 37.59,
+          "note": "20日均额 12.96亿 · 换手 37.6%"
+        }
+      ]
+    },
+    "core_rebound": {
+      "name": "Core-Rebound（大容量单板反包）",
+      "gate": "零门控（全天候）",
+      "gap_rule": "次日缺口 [-5%, +6%]，按20日均额降序",
+      "exit_rule": "T+2起收盘涨停顺延(最多5次)，否则收盘卖（6仓×16.7%，日限2只）",
+      "gap_low": -0.05,
+      "gap_high": 0.06,
+      "gap_sort": "rank",
+      "candidates": [
+        {
+          "code": "603906",
+          "mkt": "sh",
+          "key": "sh603906",
+          "name": "龙蟠科技",
+          "close": 17.05,
+          "amt20_yi": 5.24,
+          "turnover": 17.98,
+          "note": "20日均额 5.24亿 · 换手 18.0% · 开盘 +1.9%"
+        }
+      ]
+    },
+    "lhb_next": {
+      "name": "LHB-Next（机构净买龙虎榜）",
+      "gate": "沪深300 3950.52 / MA20 3975.63：拦截",
+      "gap_rule": "次日缺口 ≥ -5%，按机构净买降序",
+      "exit_rule": "T+2收盘卖，收盘涨停顺延(最多3次)（4仓×25%，日限2只）",
+      "gap_low": -0.05,
+      "gap_high": 0.25,
+      "gap_sort": "rank",
+      "error": null,
+      "candidates": []
+    },
+    "fb_next": {
+      "name": "FB-Next（弱市高质量首板低开）",
+      "gate": "中证1000 5879.39 / MA20 6098.40：通过",
+      "gap_rule": "C2 [-3%, +3%] 优先，C1 [-5%, -2%] 其次，同档按缺口升序",
+      "exit_rule": "T+2收盘卖，收盘涨停顺延（6仓×16.7%）",
+      "gap_low": -0.05,
+      "gap_high": 0.03,
+      "gap_sort": "fb_dual",
+      "candidates": [
+        {
+          "code": "605255",
+          "mkt": "sh",
+          "key": "sh605255",
+          "name": "天普股份",
+          "close": 29.81,
+          "tier": "C2",
+          "pos60_med": 0.502,
+          "gap_low": -0.03,
+          "gap_high": 0.03,
+          "note": "C2 · pos60=0.502 · 换手 6.6% · 乖离 +7.44%"
+        },
+        {
+          "code": "000020",
+          "mkt": "sz",
+          "key": "sz000020",
+          "name": "深华发Ａ",
+          "close": 9.65,
+          "tier": "C1",
+          "pos60_med": 0.851,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.851 · 换手 6.9% · 乖离 +5.07%"
+        },
+        {
+          "code": "000717",
+          "mkt": "sz",
+          "key": "sz000717",
+          "name": "中南股份",
+          "close": 1.87,
+          "tier": "C1",
+          "pos60_med": 0.885,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.885 · 换手 3.3% · 乖离 +1.95%"
+        },
+        {
+          "code": "603876",
+          "mkt": "sh",
+          "key": "sh603876",
+          "name": "鼎胜新材",
+          "close": 12.27,
+          "tier": "C1",
+          "pos60_med": 0.893,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.893 · 换手 4.9% · 乖离 +1.70%"
+        },
+        {
+          "code": "002812",
+          "mkt": "sz",
+          "key": "sz002812",
+          "name": "恩捷股份",
+          "close": 43.29,
+          "tier": "C1",
+          "pos60_med": 0.897,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.897 · 换手 4.7% · 乖离 +2.30%"
+        },
+        {
+          "code": "002105",
+          "mkt": "sz",
+          "key": "sz002105",
+          "name": "信隆健康",
+          "close": 5.05,
+          "tier": "C1",
+          "pos60_med": 0.912,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.912 · 换手 6.5% · 乖离 +3.62%"
+        },
+        {
+          "code": "002378",
+          "mkt": "sz",
+          "key": "sz002378",
+          "name": "章源钨业",
+          "close": 16.7,
+          "tier": "C1",
+          "pos60_med": 0.92,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.920 · 换手 3.8% · 乖离 +4.57%"
+        },
+        {
+          "code": "002805",
+          "mkt": "sz",
+          "key": "sz002805",
+          "name": "丰元股份",
+          "close": 13.45,
+          "tier": "C1",
+          "pos60_med": 0.934,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.934 · 换手 9.5% · 乖离 +6.89%"
+        },
+        {
+          "code": "601106",
+          "mkt": "sh",
+          "key": "sh601106",
+          "name": "中国一重",
+          "close": 2.87,
+          "tier": "C1",
+          "pos60_med": 0.949,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.949 · 换手 2.7% · 乖离 +1.56%"
+        },
+        {
+          "code": "000839",
+          "mkt": "sz",
+          "key": "sz000839",
+          "name": "国安股份",
+          "close": 2.6,
+          "tier": "C1",
+          "pos60_med": 0.959,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.959 · 换手 5.9% · 乖离 +1.50%"
+        },
+        {
+          "code": "000688",
+          "mkt": "sz",
+          "key": "sz000688",
+          "name": "国城矿业",
+          "close": 19.7,
+          "tier": "C1",
+          "pos60_med": 0.976,
+          "gap_low": -0.05,
+          "gap_high": -0.02,
+          "note": "C1 · pos60=0.976 · 换手 3.2% · 乖离 +4.57%"
+        }
+      ]
+    },
+    "cfgh_next": {
+      "name": "CFGH-Next（零拟合四象限轮动）",
+      "gate": "当前象限 Q4（上证 3583.6/MA20 3610.3，全A宽度 24.5%） → 空仓防守",
+      "gap_rule": "次日微低开 [-3%, 0%)，按评分降序/乖离升序",
+      "exit_rule": "持1日+涨停顺延（单笔10%，日限2~3只）",
+      "gap_low": -0.03,
+      "gap_high": 0.0,
+      "gap_sort": "rank",
+      "candidates": []
+    },
+    "v3_next": {
+      "name": "V3-Next（低波低乖离突破）",
+      "gate": "沪深300 3950.52 / MA20 3975.63：拦截",
+      "gap_rule": "次日温和低开 [-2%, -0.5%)，按VWAP乖离升序",
+      "exit_rule": "持有2日收盘卖（5仓×20%，日限2只）",
+      "gap_low": -0.02,
+      "gap_high": -0.005,
+      "gap_sort": "rank",
+      "candidates": []
+    }
+  }
+}
